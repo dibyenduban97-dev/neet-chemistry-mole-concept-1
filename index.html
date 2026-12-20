@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEET Chemistry Test — 20 Questions</title>
+  <title>NEET Chemistry Practice Test — 20 Questions</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #f4f7fb; color: #1f2937; padding: 20px; line-height: 1.5; }
@@ -43,15 +43,15 @@
     <header>
       <div>
         <h1>NEET Chemistry Practice Test</h1>
-        <p id="student-label">20 Questions • Easy Level • 20 Minutes</p>
+        <p id="student-label">20 Questions • Easy Level • 1 hr 30 min</p>
       </div>
-      <div class="timer-box" id="timer">20:00</div>
+      <div class="timer-box" id="timer">01:30:00</div>
     </header>
 
     <!-- Start Screen -->
     <div class="section start-box" id="start-screen">
       <h2>Enter Your Name to Begin</h2>
-      <p>Topics: Mole Concept, History of Periodic Table, Atomic &amp; Ionic Radius, Ionization Enthalpy, Electronic Configuration &amp; Quantum Numbers.<br><strong>Timer starts automatically once you click Start.</strong></p>
+      <p>Topics: Mole Concept, History of Periodic Table, Atomic &amp; Ionic Radius, Ionization Enthalpy, Electronic Configuration &amp; Quantum Numbers.<br><strong>Timer (1 hr 30 min) starts automatically once you click Start.</strong></p>
       <input type="text" id="student-name" placeholder="Enter your full name" />
       <br />
       <button class="btn" onclick="startTest()">Start Test</button>
@@ -60,7 +60,7 @@
     <!-- Quiz Screen -->
     <div class="section hidden" id="quiz-screen">
       <form id="quiz-form"></form>
-      <button class="btn btn-submit" onclick="submitTest()">Submit Test</button>
+      <button class="btn btn-submit" type="button" onclick="submitTest()">Submit Test</button>
     </div>
 
     <!-- Result Screen -->
@@ -70,7 +70,7 @@
         <p id="score-details"></p>
       </div>
       <div id="review-container"></div>
-      <button class="btn" onclick="location.reload()">Retake Test</button>
+      <button class="btn" type="button" onclick="location.reload()">Retake Test</button>
     </div>
   </div>
 
@@ -219,9 +219,17 @@
     ];
 
     let studentName = "";
-    let timeLeft = 20 * 60; // 20 minutes
+    const TOTAL_SECONDS = 90 * 60; // 1 hour 30 minutes (5400 seconds)
+    let timeLeft = TOTAL_SECONDS;
     let timerInterval;
     let submitted = false;
+
+    function formatTime(totalSecs) {
+      const hrs = String(Math.floor(totalSecs / 3600)).padStart(2, "0");
+      const mins = String(Math.floor((totalSecs % 3600) / 60)).padStart(2, "0");
+      const secs = String(totalSecs % 60).padStart(2, "0");
+      return `${hrs}:${mins}:${secs}`;
+    }
 
     function startTest() {
       const nameInput = document.getElementById("student-name").value.trim();
@@ -230,10 +238,15 @@
         return;
       }
       studentName = nameInput;
-      document.getElementById("student-label").innerText = `Student: ${studentName} • 20 Questions`;
+      timeLeft = TOTAL_SECONDS;
+      submitted = false;
+
+      document.getElementById("student-label").innerText = `Student: ${studentName} • 20 Questions • 1 hr 30 min`;
       document.getElementById("start-screen").classList.add("hidden");
       document.getElementById("quiz-screen").classList.remove("hidden");
-      document.getElementById("timer").style.display = "block";
+      const timerEl = document.getElementById("timer");
+      timerEl.innerText = formatTime(timeLeft);
+      timerEl.style.display = "block";
 
       renderQuestions();
       startTimer();
@@ -258,6 +271,7 @@
     }
 
     function startTimer() {
+      clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         if (timeLeft <= 0) {
           clearInterval(timerInterval);
@@ -266,9 +280,7 @@
           return;
         }
         timeLeft--;
-        const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
-        const secs = String(timeLeft % 60).padStart(2, "0");
-        document.getElementById("timer").innerText = `${mins}:${secs}`;
+        document.getElementById("timer").innerText = formatTime(timeLeft);
       }, 1000);
     }
 
@@ -283,7 +295,7 @@
 
       questions.forEach((item, idx) => {
         const selected = document.querySelector(`input[name="q${idx}"]:checked`);
-        const userAns = selected ? parseInt(selected.value) : -1;
+        const userAns = selected ? parseInt(selected.value, 10) : -1;
         const isCorrect = userAns === item.ans;
         if (isCorrect) score++;
 
@@ -308,7 +320,7 @@
       document.getElementById("timer").style.display = "none";
       document.getElementById("result-screen").classList.remove("hidden");
       document.getElementById("score-heading").innerText = `${studentName}, your score: ${score} / ${questions.length}`;
-      document.getElementById("score-details").innerText = `Accuracy: ${Math.round((score / questions.length) * 100)}% • Review your answers and explanations below.`;
+      document.getElementById("score-details").innerText = `Accuracy: ${Math.round((score / questions.length) * 100)}% • Answers and explanations are shown below.`;
       reviewContainer.innerHTML = reviewHTML;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
