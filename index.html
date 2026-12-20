@@ -3,1054 +3,315 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEET Chemistry Mock Test — Mole Concept (CBT)</title>
+  <title>NEET Chemistry Test — 20 Questions</title>
   <style>
-    :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --border: #e2e8f0;
-      --success: #15803d;
-      --success-soft: #dcfce7;
-      --danger: #b91c1c;
-      --danger-soft: #fee2e2;
-      --warn: #b45309;
-      --warn-soft: #fef3c7;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      min-height: 100vh;
-    }
-
-    header.topbar {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 14px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
-    }
-
-    .brand-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-sub {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-
-    .timer-box {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .timer-box.danger {
-      background: #7f1d1d;
-      border-color: #ef4444;
-      color: #fecaca;
-      animation: pulse 1s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.75; }
-    }
-
-    .container {
-      max-width: 1060px;
-      margin: 26px auto;
-      padding: 0 16px 48px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
-    }
-
-    /* Entry Screen */
-    .entry-card {
-      max-width: 640px;
-      margin: 24px auto;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 1.65rem;
-      margin-bottom: 8px;
-    }
-
-    .lead {
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .rules-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .rule-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .rule-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .rule-val {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .topics-box {
-      background: #f8fafc;
-      border-left: 4px solid var(--primary);
-      padding: 12px 16px;
-      border-radius: 6px;
-      margin-bottom: 22px;
-      font-size: 0.92rem;
-    }
-
-    .topics-box ul {
-      margin-left: 18px;
-      margin-top: 6px;
-    }
-
-    label.field-label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
-
-    input[type="text"] {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-
-    input[type="text"]:focus {
-      border-color: var(--primary);
-    }
-
-    .error-msg {
-      color: var(--danger);
-      font-size: 0.86rem;
-      min-height: 20px;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--ink);
-      border-color: #cbd5e1;
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: #f8fafc;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: #991b1b;
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Exam Layout */
-    #exam-screen {
-      display: none;
-    }
-
-    .exam-grid {
-      display: grid;
-      grid-template-columns: 1fr 270px;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 820px) {
-      .exam-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .q-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .q-topic-pill {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-    }
-
-    .q-text {
-      font-size: 1.12rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-      color: var(--ink);
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      margin-bottom: 24px;
-    }
-
-    .option-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 15px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.15s;
-      background: #fff;
-    }
-
-    .option-card:hover {
-      border-color: #93c5fd;
-      background: #f8fafc;
-    }
-
-    .option-card.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .option-card input {
-      accent-color: var(--primary);
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-    }
-
-    .opt-key {
-      font-weight: 700;
-      color: var(--primary);
-      min-width: 22px;
-    }
-
-    .q-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .q-actions-left, .q-actions-right {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* Palette */
-    .palette-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-    }
-
-    .candidate-tag {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      word-break: break-word;
-    }
-
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .pal-btn {
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f1f5f9;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .pal-btn.answered {
-      background: var(--success-soft);
-      border-color: #86efac;
-      color: var(--success);
-    }
-
-    .pal-btn.current {
-      outline: 2.5px solid var(--primary);
-      outline-offset: 1px;
-    }
-
-    .legend {
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .dot {
-      display: inline-block;
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-
-    /* Result Screen */
-    #result-screen {
-      display: none;
-    }
-
-    .score-banner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 22px;
-    }
-
-    .big-score {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 26px;
-    }
-
-    .stat-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      background: #fff;
-    }
-
-    .stat-num {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    .review-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 14px;
-      background: #fff;
-    }
-
-    .review-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .status-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .status-correct {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .status-wrong {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .status-unattempted {
-      background: var(--warn-soft);
-      color: var(--warn);
-    }
-
-    .sol-box {
-      margin-top: 10px;
-      background: #f8fafc;
-      border-left: 3.5px solid var(--primary);
-      padding: 10px 14px;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      color: #1e293b;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f7fb; color: #1f2937; padding: 20px; line-height: 1.5; }
+    .container { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+    header { background: #1e3a8a; color: #fff; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header h1 { font-size: 1.35rem; font-weight: 700; }
+    header p { font-size: 0.9rem; opacity: 0.9; }
+    .timer-box { background: #ef4444; color: #fff; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 1.1rem; display: none; }
+    .section { padding: 24px; }
+    .start-box { text-align: center; padding: 40px 20px; }
+    .start-box h2 { margin-bottom: 12px; color: #1e3a8a; }
+    .start-box p { margin-bottom: 20px; color: #4b5563; }
+    .start-box input { width: 100%; max-width: 340px; padding: 12px 14px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px; outline: none; }
+    .start-box input:focus { border-color: #2563eb; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 12px 28px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+    .btn:hover { background: #1d4ed8; }
+    .btn-submit { background: #16a34a; width: 100%; padding: 14px; font-size: 1.1rem; margin-top: 20px; }
+    .btn-submit:hover { background: #15803d; }
+    .q-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+    .q-tag { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; text-transform: uppercase; }
+    .q-text { font-weight: 600; font-size: 1.02rem; margin-bottom: 12px; }
+    .options label { display: block; background: #fff; border: 1px solid #cbd5e1; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: 0.15s; }
+    .options label:hover { border-color: #2563eb; background: #eff6ff; }
+    .options input { margin-right: 10px; }
+    .result-banner { background: #eff6ff; border: 2px solid #2563eb; border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 24px; }
+    .result-banner h2 { color: #1e3a8a; font-size: 1.6rem; margin-bottom: 6px; }
+    .explanation { margin-top: 12px; padding: 12px; border-radius: 8px; font-size: 0.92rem; background: #f1f5f9; border-left: 4px solid #64748b; }
+    .correct-card { border-color: #22c55e; background: #f0fdf4; }
+    .wrong-card { border-color: #ef4444; background: #fef2f2; }
+    .badge-correct { color: #15803d; font-weight: 700; }
+    .badge-wrong { color: #b91c1c; font-weight: 700; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <div class="brand-title">NEET UG Chemistry — Mole Concept CBT</div>
-      <div class="brand-sub">20 Questions • Max Marks: 60 • Marking: +3 / −1 / 0</div>
+  <div class="container">
+    <header>
+      <div>
+        <h1>NEET Chemistry Practice Test</h1>
+        <p id="student-label">20 Questions • Easy Level • 20 Minutes</p>
+      </div>
+      <div class="timer-box" id="timer">20:00</div>
+    </header>
+
+    <!-- Start Screen -->
+    <div class="section start-box" id="start-screen">
+      <h2>Enter Your Name to Begin</h2>
+      <p>Topics: Mole Concept, History of Periodic Table, Atomic &amp; Ionic Radius, Ionization Enthalpy, Electronic Configuration &amp; Quantum Numbers.<br><strong>Timer starts automatically once you click Start.</strong></p>
+      <input type="text" id="student-name" placeholder="Enter your full name" />
+      <br />
+      <button class="btn" onclick="startTest()">Start Test</button>
     </div>
-    <div id="timer-box" class="timer-box" aria-live="polite">
-      <span>⏱ Time Left:</span>
-      <span id="timer-display">01:30:00</span>
+
+    <!-- Quiz Screen -->
+    <div class="section hidden" id="quiz-screen">
+      <form id="quiz-form"></form>
+      <button class="btn btn-submit" onclick="submitTest()">Submit Test</button>
     </div>
-  </header>
-
-  <main class="container">
-    <!-- Entry Screen -->
-    <section id="entry-screen" class="card entry-card">
-      <span class="badge">CONFIDENCE BUILDER • EASY TO MODERATE</span>
-      <h1>Mole Concept Practice Test</h1>
-      <p class="lead">
-        Enter your name below and click <strong>Enter Exam</strong>. The 90-minute timer will start immediately and questions will appear one by one.
-      </p>
-
-      <div class="rules-grid">
-        <div class="rule-item">
-          <div class="rule-label">Questions</div>
-          <div class="rule-val">20 MCQs</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-label">Duration</div>
-          <div class="rule-val">1.5 Hours (90m)</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-label">Marking</div>
-          <div class="rule-val">+3 / −1 / 0</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-label">Total Marks</div>
-          <div class="rule-val">60 Marks</div>
-        </div>
-      </div>
-
-      <div class="topics-box">
-        <strong>Topics Included:</strong>
-        <ul>
-          <li>Mole, Molecules &amp; Atoms Calculation</li>
-          <li>Percentage Composition, Empirical &amp; Molecular Formula</li>
-          <li>Stoichiometry</li>
-          <li>Limiting Reagent</li>
-        </ul>
-      </div>
-
-      <form id="start-form">
-        <label class="field-label" for="student-name">Student Full Name</label>
-        <input
-          type="text"
-          id="student-name"
-          placeholder="Enter your full name"
-          autocomplete="name"
-          required
-        />
-        <div id="name-error" class="error-msg"></div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">
-          Enter Exam
-        </button>
-      </form>
-    </section>
-
-    <!-- Exam Screen -->
-    <section id="exam-screen">
-      <div class="exam-grid">
-        <div class="card">
-          <div class="q-meta">
-            <span id="q-counter">Question 1 of 20</span>
-            <span id="q-topic" class="q-topic-pill">Topic</span>
-            <span>Marks: <strong>+3</strong> / <strong>−1</strong></span>
-          </div>
-
-          <div id="q-text" class="q-text"></div>
-          <div id="options-container" class="options-list"></div>
-
-          <div class="q-actions">
-            <div class="q-actions-left">
-              <button type="button" id="prev-btn" class="btn btn-secondary">Previous</button>
-              <button type="button" id="clear-btn" class="btn btn-secondary">Clear Response</button>
-            </div>
-            <div class="q-actions-right">
-              <button type="button" id="next-btn" class="btn btn-primary">Save &amp; Next</button>
-            </div>
-          </div>
-        </div>
-
-        <aside class="card">
-          <div class="palette-title">Question Palette</div>
-          <div id="candidate-display" class="candidate-tag"></div>
-
-          <div id="palette-grid" class="palette-grid"></div>
-
-          <div class="legend">
-            <div><span class="dot" style="background: var(--success-soft); border: 1px solid #86efac;"></span>Answered</div>
-            <div><span class="dot" style="background: #f1f5f9; border: 1px solid #cbd5e1;"></span>Unanswered</div>
-            <div><span class="dot" style="background: #fff; outline: 2px solid var(--primary);"></span>Current Question</div>
-          </div>
-
-          <button type="button" id="submit-btn" class="btn btn-danger" style="width: 100%;">
-            Submit Test
-          </button>
-        </aside>
-      </div>
-    </section>
 
     <!-- Result Screen -->
-    <section id="result-screen" class="card">
-      <div class="score-banner">
-        <div>
-          <span class="badge">INSTANT RESULT &amp; ANSWER KEY</span>
-          <h2 id="result-student-name" style="font-size: 1.45rem; margin-top: 4px;"></h2>
-          <div id="result-meta" style="color: var(--muted); font-size: 0.9rem; margin-top: 4px;"></div>
-        </div>
-        <div style="text-align: right;">
-          <div style="font-size: 0.82rem; color: var(--muted); font-weight: 700;">TOTAL SCORE</div>
-          <div id="final-score" class="big-score">0 / 60</div>
-        </div>
+    <div class="section hidden" id="result-screen">
+      <div class="result-banner">
+        <h2 id="score-heading">Score: 0 / 20</h2>
+        <p id="score-details"></p>
       </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="rule-label">Correct (+3)</div>
-          <div id="stat-correct" class="stat-num" style="color: var(--success);">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="rule-label">Incorrect (−1)</div>
-          <div id="stat-wrong" class="stat-num" style="color: var(--danger);">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="rule-label">Unattempted (0)</div>
-          <div id="stat-unattempted" class="stat-num" style="color: var(--warn);">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="rule-label">Time Taken</div>
-          <div id="stat-time" class="stat-num">00:00</div>
-        </div>
-      </div>
-
-      <h3 style="font-size: 1.2rem; margin-bottom: 14px;">Question-by-Question Answer Key &amp; Solutions</h3>
       <div id="review-container"></div>
-    </section>
-  </main>
+      <button class="btn" onclick="location.reload()">Retake Test</button>
+    </div>
+  </div>
 
   <script>
-    const TOTAL_SECONDS = 90 * 60; // 1.5 hours = 5400 seconds
-
-    const QUESTIONS = [
-      // 1-5: Mole, Molecules & Atoms Calculation
+    const questions = [
       {
-        id: 1,
-        topic: "Mole, Molecules & Atoms",
-        q: "How many total atoms are present in 18 g of water (H₂O)? (Nₐ = Avogadro's number)",
-        options: ["Nₐ", "2Nₐ", "3Nₐ", "6Nₐ"],
-        correct: 2,
-        solution: "Moles of H₂O = 18 / 18 = 1 mol. Each H₂O molecule has 3 atoms (2 H + 1 O), so total atoms = 1 × 3 × Nₐ = 3Nₐ."
-      },
-      {
-        id: 2,
-        topic: "Mole, Molecules & Atoms",
-        q: "The number of molecules present in 4.4 g of carbon dioxide (CO₂) is:",
-        options: ["0.1 Nₐ", "0.2 Nₐ", "1.0 Nₐ", "4.4 Nₐ"],
-        correct: 0,
-        solution: "Molar mass of CO₂ = 12 + 2(16) = 44 g/mol. Moles of CO₂ = 4.4 / 44 = 0.1 mol, which equals 0.1 Nₐ molecules."
-      },
-      {
-        id: 3,
-        topic: "Mole, Molecules & Atoms",
-        q: "What volume is occupied by 16 g of oxygen gas (O₂) at STP?",
-        options: ["5.6 L", "11.2 L", "22.4 L", "44.8 L"],
-        correct: 1,
-        solution: "Molar mass of O₂ = 32 g/mol. Moles of O₂ = 16 / 32 = 0.5 mol. At STP, volume = 0.5 × 22.4 L = 11.2 L."
-      },
-      {
-        id: 4,
-        topic: "Mole, Molecules & Atoms",
-        q: "How many moles of valence electrons are present in 1.6 g of methane (CH₄)?",
-        options: ["0.1 mol", "0.4 mol", "0.8 mol", "1.0 mol"],
-        correct: 2,
-        solution: "Molar mass of CH₄ = 16 g/mol. Moles of CH₄ = 1.6 / 16 = 0.1 mol. Each CH₄ has 4 valence e⁻ from C + 4×1 from H = 8 valence e⁻. Total = 0.1 × 8 = 0.8 mol."
-      },
-      {
-        id: 5,
-        topic: "Mole, Molecules & Atoms",
-        q: "Which of the following contains the greatest number of moles?",
-        options: ["28 g of N₂", "23 g of Na", "12 g of C", "32 g of CH₄"],
-        correct: 3,
-        solution: "N₂: 28/28 = 1 mol; Na: 23/23 = 1 mol; C: 12/12 = 1 mol; CH₄: 32/16 = 2 mol. Thus 32 g of CH₄ has the most moles."
-      },
-
-      // 6-10: Percentage Composition, Empirical & Molecular Formula
-      {
-        id: 6,
-        topic: "Percentage Composition & Formula",
-        q: "What is the mass percentage of carbon in calcium carbonate (CaCO₃)? (Ca = 40, C = 12, O = 16)",
-        options: ["12%", "20%", "40%", "48%"],
-        correct: 0,
-        solution: "Molar mass of CaCO₃ = 40 + 12 + 3(16) = 100 g/mol. % C = (12 / 100) × 100% = 12%."
-      },
-      {
-        id: 7,
-        topic: "Percentage Composition & Formula",
-        q: "A compound has an empirical formula CH₂O and a molar mass of 180 g/mol. What is its molecular formula?",
-        options: ["CH₂O", "C₂H₄O₂", "C₆H₁₂O₆", "C₃H₆O₃"],
-        correct: 2,
-        solution: "Empirical formula mass of CH₂O = 12 + 2 + 16 = 30 g/mol. n = 180 / 30 = 6. Molecular formula = (CH₂O)₆ = C₆H₁₂O₆."
-      },
-      {
-        id: 8,
-        topic: "Percentage Composition & Formula",
-        q: "An oxide of metal M contains 60% metal by mass. If atomic mass of M is 24, what is the empirical formula of the oxide? (O = 16)",
-        options: ["MO", "M₂O", "MO₂", "M₂O₃"],
-        correct: 0,
-        solution: "In 100 g: M = 60 g (60/24 = 2.5 mol) and O = 40 g (40/16 = 2.5 mol). Mole ratio M : O = 2.5 : 2.5 = 1 : 1, so formula is MO."
-      },
-      {
-        id: 9,
-        topic: "Percentage Composition & Formula",
-        q: "What is the mass percentage of oxygen in sodium hydroxide (NaOH)? (Na = 23, O = 16, H = 1)",
-        options: ["16%", "20%", "40%", "57.5%"],
-        correct: 2,
-        solution: "Molar mass of NaOH = 23 + 16 + 1 = 40 g/mol. % O = (16 / 40) × 100% = 40%."
-      },
-      {
-        id: 10,
-        topic: "Percentage Composition & Formula",
-        q: "If a hydrocarbon contains 80% carbon by mass, what is its empirical formula? (C = 12, H = 1)",
-        options: ["CH", "CH₂", "CH₃", "C₂H₅"],
-        correct: 2,
-        solution: "In 100 g: C = 80 g (80/12 ≈ 6.67 mol) and H = 20 g (20/1 = 20 mol). Dividing by 6.67 gives C : H ≈ 1 : 3, so empirical formula is CH₃."
-      },
-
-      // 11-15: Stoichiometry
-      {
-        id: 11,
-        topic: "Stoichiometry",
-        q: "How many moles of CO₂ are produced on complete combustion of 32 g of methane (CH₄)? CH₄ + 2O₂ → CO₂ + 2H₂O",
+        topic: "Mole Concept",
+        q: "1. What is the number of moles present in 36 g of pure water (H₂O)?",
         options: ["1 mol", "2 mol", "3 mol", "4 mol"],
-        correct: 1,
-        solution: "Molar mass of CH₄ = 16 g/mol. Moles of CH₄ = 32 / 16 = 2 mol. From the balanced equation, 1 mol CH₄ gives 1 mol CO₂, so 2 mol CH₄ gives 2 mol CO₂."
+        ans: 1,
+        exp: "Molar mass of H₂O = 2(1) + 16 = 18 g/mol. Moles = Mass / Molar mass = 36 / 18 = 2 mol."
       },
       {
-        id: 12,
-        topic: "Stoichiometry",
-        q: "On heating 50 g of pure CaCO₃ completely, what mass of CaO is formed? CaCO₃(s) → CaO(s) + CO₂(g) (Ca = 40, C = 12, O = 16)",
-        options: ["14 g", "22 g", "28 g", "44 g"],
-        correct: 2,
-        solution: "100 g CaCO₃ (1 mol) yields 56 g CaO (1 mol). Therefore, 50 g CaCO₃ (0.5 mol) yields 0.5 × 56 = 28 g of CaO."
+        topic: "Mole Concept",
+        q: "2. How many molecules are present in 1 mole of any gas at STP?",
+        options: ["6.022 × 10²²", "6.022 × 10²³", "3.011 × 10²³", "1.204 × 10²⁴"],
+        ans: 1,
+        exp: "By definition, 1 mole of any substance contains Avogadro's number (Nₐ = 6.022 × 10²³) of particles/molecules."
       },
       {
-        id: 13,
-        topic: "Stoichiometry",
-        q: "What volume of O₂ at the same temperature and pressure is required for complete combustion of 4 L of CO? 2CO(g) + O₂(g) → 2CO₂(g)",
-        options: ["2 L", "4 L", "6 L", "8 L"],
-        correct: 0,
-        solution: "By Gay-Lussac's law, 2 volumes of CO react with 1 volume of O₂. Thus 4 L of CO requires 4 / 2 = 2 L of O₂."
+        topic: "Mole Concept",
+        q: "3. What is the molar volume of an ideal gas at STP (273 K, 1 atm)?",
+        options: ["11.2 L", "22.4 L", "24.8 L", "44.8 L"],
+        ans: 1,
+        exp: "At STP (0°C / 273 K and 1 atm), 1 mole of an ideal gas occupies 22.4 L."
       },
       {
-        id: 14,
-        topic: "Stoichiometry",
-        q: "How many moles of H₂O are formed when 4 g of H₂ reacts completely with excess O₂? 2H₂ + O₂ → 2H₂O",
+        topic: "Mole Concept",
+        q: "4. Calculate the molar mass of carbon dioxide (CO₂). (C = 12 u, O = 16 u)",
+        options: ["28 g/mol", "32 g/mol", "44 g/mol", "48 g/mol"],
+        ans: 2,
+        exp: "Molar mass of CO₂ = 12 + 2(16) = 12 + 32 = 44 g/mol."
+      },
+      {
+        topic: "Mole Concept",
+        q: "5. What is the percentage composition of hydrogen by mass in H₂O?",
+        options: ["5.55%", "11.11%", "22.22%", "88.89%"],
+        ans: 1,
+        exp: "% of H = (Mass of H / Molar mass of H₂O) × 100 = (2 / 18) × 100 = 11.11%."
+      },
+      {
+        topic: "Mole Concept",
+        q: "6. If 2 moles of H₂ react with 1 mole of O₂ to form H₂O, how many moles of H₂O are produced?",
         options: ["1 mol", "2 mol", "3 mol", "4 mol"],
-        correct: 1,
-        solution: "Moles of H₂ = 4 / 2 = 2 mol. Since 2 mol H₂ gives 2 mol H₂O, 2 mol of H₂O is produced."
+        ans: 1,
+        exp: "From the balanced equation 2H₂ + O₂ → 2H₂O, 2 moles of H₂ react with 1 mole of O₂ to form 2 moles of H₂O."
       },
       {
-        id: 15,
-        topic: "Stoichiometry",
-        q: "In the reaction N₂(g) + 3H₂(g) → 2NH₃(g), how many moles of NH₃ are formed from 6 moles of H₂ with excess N₂?",
-        options: ["2 mol", "3 mol", "4 mol", "6 mol"],
-        correct: 2,
-        solution: "3 moles of H₂ produce 2 moles of NH₃. So 6 moles of H₂ produce (2 / 3) × 6 = 4 moles of NH₃."
-      },
-
-      // 16-20: Limiting Reagent
-      {
-        id: 16,
-        topic: "Limiting Reagent",
-        q: "2 g of H₂ and 32 g of O₂ are allowed to react to form water: 2H₂ + O₂ → 2H₂O. Which is the limiting reagent?",
-        options: ["H₂", "O₂", "Both react completely", "H₂O"],
-        correct: 0,
-        solution: "Moles of H₂ = 2/2 = 1 mol; moles of O₂ = 32/32 = 1 mol. 1 mol O₂ needs 2 mol H₂, so H₂ is insufficient and acts as the limiting reagent."
+        topic: "History of Periodic Table",
+        q: "7. Who proposed the Law of Triads?",
+        options: ["John Newlands", "Johann Döbereiner", "Dmitri Mendeleev", "Henry Moseley"],
+        ans: 1,
+        exp: "Johann Döbereiner arranged elements in groups of three (triads) where the atomic weight of the middle element was roughly the average of the other two."
       },
       {
-        id: 17,
-        topic: "Limiting Reagent",
-        q: "1 mole of N₂ and 4 moles of H₂ are mixed for N₂ + 3H₂ → 2NH₃. How many moles of NH₃ are formed?",
-        options: ["1 mol", "2 mol", "3 mol", "4 mol"],
-        correct: 1,
-        solution: "1 mol N₂ needs 3 mol H₂, and we have 4 mol H₂ (excess). So N₂ is the limiting reagent and gives 2 × 1 = 2 moles of NH₃."
+        topic: "History of Periodic Table",
+        q: "8. Mendeleev's Periodic Law stated that the properties of elements are a periodic function of their:",
+        options: ["Atomic numbers", "Atomic weights", "Number of neutrons", "Number of electrons"],
+        ans: 1,
+        exp: "Mendeleev based his original periodic table on atomic weights (masses)."
       },
       {
-        id: 18,
-        topic: "Limiting Reagent",
-        q: "24 g of Mg reacts with 32 g of O₂ according to 2Mg + O₂ → 2MgO. What mass of MgO is formed? (Mg = 24, O = 16)",
-        options: ["20 g", "32 g", "40 g", "56 g"],
-        correct: 2,
-        solution: "Moles of Mg = 24/24 = 1 mol; moles of O₂ = 32/32 = 1 mol. 1 mol Mg needs 0.5 mol O₂, so Mg is limiting. 1 mol Mg forms 1 mol MgO (24 + 16 = 40 g)."
+        topic: "History of Periodic Table",
+        q: "9. The Modern Periodic Law was given by Henry Moseley based on:",
+        options: ["Atomic mass", "Atomic number", "Valency", "Electronegativity"],
+        ans: 1,
+        exp: "Moseley's X-ray spectra experiment showed that atomic number (Z) is the more fundamental property of an element."
       },
       {
-        id: 19,
-        topic: "Limiting Reagent",
-        q: "For the reaction A + 2B → C, 5 moles of A and 8 moles of B are taken. How many moles of C will be formed?",
-        options: ["4 mol", "5 mol", "8 mol", "10 mol"],
-        correct: 0,
-        solution: "8 moles of B require 8 / 2 = 4 moles of A. Since 5 moles of A are available, B is the limiting reagent and forms 8 / 2 = 4 moles of C."
+        topic: "Atomic & Ionic Radius",
+        q: "10. As we move from left to right across a period in the periodic table, atomic radius generally:",
+        options: ["Increases", "Decreases", "Remains constant", "First increases then decreases"],
+        ans: 1,
+        exp: "Across a period, effective nuclear charge increases while electrons enter the same shell, pulling them closer and decreasing atomic radius."
       },
       {
-        id: 20,
-        topic: "Limiting Reagent",
-        q: "40 g of NaOH (molar mass = 40 g/mol) is mixed with 49 g of H₂SO₄ (molar mass = 98 g/mol): 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O. Which reagent is limiting?",
-        options: ["NaOH", "H₂SO₄", "Neither (stoichiometric)", "Na₂SO₄"],
-        correct: 0,
-        solution: "Moles of NaOH = 40/40 = 1 mol; moles of H₂SO₄ = 49/98 = 0.5 mol. 0.5 mol H₂SO₄ requires 1 mol NaOH; here 1 mol NaOH reacts completely with 0.5 mol H₂SO₄, making NaOH the limiting reagent."
+        topic: "Atomic & Ionic Radius",
+        q: "11. Compared to its parent neutral atom (Na), the sodium cation (Na⁺) is:",
+        options: ["Larger", "Smaller", "Same size", "Cannot be determined"],
+        ans: 1,
+        exp: "A cation is always smaller than its parent atom because it has fewer electrons (and often one less shell) with the same nuclear charge."
+      },
+      {
+        topic: "Atomic & Ionic Radius",
+        q: "12. Which of the following isoelectronic species has the LARGEST ionic radius?",
+        options: ["N³⁻", "O²⁻", "F⁻", "Na⁺"],
+        ans: 0,
+        exp: "For isoelectronic species (all have 10 electrons), a greater negative charge (fewer protons) results in weaker nuclear pull and the largest radius. Thus, N³⁻ is largest."
+      },
+      {
+        topic: "Ionization Enthalpy",
+        q: "13. Ionization enthalpy generally ________ down a group in the periodic table.",
+        options: ["Increases", "Decreases", "Remains constant", "Becomes zero"],
+        ans: 1,
+        exp: "Down a group, atomic size and shielding effect increase, making the outermost electron easier to remove."
+      },
+      {
+        topic: "Ionization Enthalpy",
+        q: "14. Which element has the highest first ionization enthalpy in the entire periodic table?",
+        options: ["Hydrogen (H)", "Helium (He)", "Fluorine (F)", "Neon (Ne)"],
+        ans: 1,
+        exp: "Helium has the smallest size and a completely filled stable 1s² shell, giving it the highest first ionization enthalpy."
+      },
+      {
+        topic: "Ionization Enthalpy",
+        q: "15. Why is the first ionization enthalpy of Nitrogen (N) greater than that of Oxygen (O)?",
+        options: ["Nitrogen has a larger size", "Nitrogen has a half-filled stable 2p³ configuration", "Oxygen has fewer protons", "Oxygen is a noble gas"],
+        ans: 1,
+        exp: "Nitrogen (1s² 2s² 2p³) has a symmetrical half-filled p-subshell, which provides extra stability compared to Oxygen (1s² 2s² 2p⁴)."
+      },
+      {
+        topic: "Electronic Configuration",
+        q: "16. What is the correct ground-state electronic configuration of Chromium (Z = 24)?",
+        options: ["[Ar] 3d⁴ 4s²", "[Ar] 3d⁵ 4s¹", "[Ar] 3d⁶ 4s⁰", "[Ar] 3d³ 4s² 4p¹"],
+        ans: 1,
+        exp: "Chromium achieves extra stability via a half-filled 3d subshell, so its configuration is [Ar] 3d⁵ 4s¹."
+      },
+      {
+        topic: "Electronic Configuration",
+        q: "17. Which principle states that no two electrons in an atom can have the exact same set of four quantum numbers?",
+        options: ["Aufbau Principle", "Hund's Rule", "Pauli Exclusion Principle", "Heisenberg Principle"],
+        ans: 2,
+        exp: "The Pauli Exclusion Principle states that no two electrons in the same atom can share all four quantum numbers."
+      },
+      {
+        topic: "Quantum Numbers",
+        q: "18. Which quantum number describes the shape of an atomic orbital?",
+        options: ["Principal (n)", "Azimuthal (l)", "Magnetic (mₗ)", "Spin (mₛ)"],
+        ans: 1,
+        exp: "The azimuthal (subsidiary) quantum number (l) defines the subshell and shape of the orbital (s, p, d, f)."
+      },
+      {
+        topic: "Quantum Numbers",
+        q: "19. What is the value of the azimuthal quantum number (l) for a p-orbital?",
+        options: ["0", "1", "2", "3"],
+        ans: 1,
+        exp: "l = 0 for s-orbital, l = 1 for p-orbital, l = 2 for d-orbital, and l = 3 for f-orbital."
+      },
+      {
+        topic: "Quantum Numbers",
+        q: "20. What is the maximum number of electrons that can be accommodated in a shell with principal quantum number n = 3?",
+        options: ["8", "10", "18", "32"],
+        ans: 2,
+        exp: "Maximum electrons in a shell = 2n². For n = 3, 2(3)² = 18 electrons."
       }
     ];
 
     let studentName = "";
-    let currentIndex = 0;
-    let answers = Array(QUESTIONS.length).fill(null);
-    let remainingSeconds = TOTAL_SECONDS;
-    let timerInterval = null;
-    let testSubmitted = false;
+    let timeLeft = 20 * 60; // 20 minutes
+    let timerInterval;
+    let submitted = false;
 
-    const entryScreen = document.getElementById("entry-screen");
-    const examScreen = document.getElementById("exam-screen");
-    const resultScreen = document.getElementById("result-screen");
-    const startForm = document.getElementById("start-form");
-    const nameInput = document.getElementById("student-name");
-    const nameError = document.getElementById("name-error");
-    const timerBox = document.getElementById("timer-box");
-    const timerDisplay = document.getElementById("timer-display");
+    function startTest() {
+      const nameInput = document.getElementById("student-name").value.trim();
+      if (!nameInput) {
+        alert("Please enter your name before starting the test.");
+        return;
+      }
+      studentName = nameInput;
+      document.getElementById("student-label").innerText = `Student: ${studentName} • 20 Questions`;
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      document.getElementById("timer").style.display = "block";
 
-    function formatHMS(sec) {
-      const s = Math.max(0, sec);
-      const hrs = Math.floor(s / 3600);
-      const mins = Math.floor((s % 3600) / 60);
-      const secs = s % 60;
-      return [hrs, mins, secs].map(v => String(v).padStart(2, "0")).join(":");
+      renderQuestions();
+      startTimer();
     }
 
-    function formatMMSS(sec) {
-      const s = Math.max(0, sec);
-      const mins = Math.floor(s / 60);
-      const secs = s % 60;
-      return `${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`;
+    function renderQuestions() {
+      const form = document.getElementById("quiz-form");
+      form.innerHTML = questions.map((item, idx) => `
+        <div class="q-card">
+          <div class="q-tag">${item.topic}</div>
+          <div class="q-text">${item.q}</div>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <label>
+                <input type="radio" name="q${idx}" value="${oIdx}" />
+                ${opt}
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
     }
 
     function startTimer() {
-      timerBox.style.display = "flex";
-      timerDisplay.textContent = formatHMS(remainingSeconds);
       timerInterval = setInterval(() => {
-        remainingSeconds--;
-        timerDisplay.textContent = formatHMS(remainingSeconds);
-        if (remainingSeconds <= 600) {
-          timerBox.classList.add("danger");
-        }
-        if (remainingSeconds <= 0) {
+        if (timeLeft <= 0) {
           clearInterval(timerInterval);
-          submitTest(true);
+          alert("Time is up! Submitting your test automatically.");
+          submitTest();
+          return;
         }
+        timeLeft--;
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+        const secs = String(timeLeft % 60).padStart(2, "0");
+        document.getElementById("timer").innerText = `${mins}:${secs}`;
       }, 1000);
     }
 
-    function renderQuestion() {
-      const q = QUESTIONS[currentIndex];
-      document.getElementById("q-counter").textContent = `Question ${currentIndex + 1} of ${QUESTIONS.length}`;
-      document.getElementById("q-topic").textContent = q.topic;
-      document.getElementById("q-text").textContent = `${q.id}. ${q.q}`;
-
-      const optionsContainer = document.getElementById("options-container");
-      optionsContainer.innerHTML = "";
-
-      const letters = ["A", "B", "C", "D"];
-      q.options.forEach((optText, idx) => {
-        const label = document.createElement("label");
-        label.className = "option-card" + (answers[currentIndex] === idx ? " selected" : "");
-
-        const radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = `question-${q.id}`;
-        radio.checked = answers[currentIndex] === idx;
-        radio.addEventListener("change", () => {
-          answers[currentIndex] = idx;
-          renderQuestion();
-          renderPalette();
-        });
-
-        const keySpan = document.createElement("span");
-        keySpan.className = "opt-key";
-        keySpan.textContent = `(${letters[idx]})`;
-
-        const textSpan = document.createElement("span");
-        textSpan.textContent = optText;
-
-        label.appendChild(radio);
-        label.appendChild(keySpan);
-        label.appendChild(textSpan);
-        optionsContainer.appendChild(label);
-      });
-
-      document.getElementById("prev-btn").disabled = currentIndex === 0;
-      const nextBtn = document.getElementById("next-btn");
-      nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Save & Review" : "Save & Next";
-
-      renderPalette();
-    }
-
-    function renderPalette() {
-      const grid = document.getElementById("palette-grid");
-      grid.innerHTML = "";
-      QUESTIONS.forEach((q, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "pal-btn";
-        if (answers[idx] !== null) btn.classList.add("answered");
-        if (idx === currentIndex) btn.classList.add("current");
-        btn.textContent = q.id;
-        btn.addEventListener("click", () => {
-          currentIndex = idx;
-          renderQuestion();
-        });
-        grid.appendChild(btn);
-      });
-    }
-
-    function submitTest(autoSubmitted = false) {
-      if (testSubmitted) return;
-      testSubmitted = true;
+    function submitTest() {
+      if (submitted) return;
+      submitted = true;
       clearInterval(timerInterval);
-      timerBox.style.display = "none";
 
-      let correctCount = 0;
-      let wrongCount = 0;
-      let unattemptedCount = 0;
-
-      QUESTIONS.forEach((q, idx) => {
-        if (answers[idx] === null) {
-          unattemptedCount++;
-        } else if (answers[idx] === q.correct) {
-          correctCount++;
-        } else {
-          wrongCount++;
-        }
-      });
-
-      const score = correctCount * 3 - wrongCount * 1;
-      const elapsedSeconds = TOTAL_SECONDS - remainingSeconds;
-      const letters = ["A", "B", "C", "D"];
-
-      examScreen.style.display = "none";
-      resultScreen.style.display = "block";
-
-      document.getElementById("result-student-name").textContent = `Candidate: ${studentName}`;
-      document.getElementById("result-meta").textContent = autoSubmitted
-        ? "Time expired — test auto-submitted"
-        : "Test submitted successfully";
-      document.getElementById("final-score").textContent = `${score} / 60`;
-      document.getElementById("stat-correct").textContent = correctCount;
-      document.getElementById("stat-wrong").textContent = wrongCount;
-      document.getElementById("stat-unattempted").textContent = unattemptedCount;
-      document.getElementById("stat-time").textContent = formatMMSS(elapsedSeconds);
-
+      let score = 0;
       const reviewContainer = document.getElementById("review-container");
-      reviewContainer.innerHTML = "";
+      let reviewHTML = "";
 
-      QUESTIONS.forEach((q, idx) => {
-        const userAns = answers[idx];
-        let statusClass = "status-unattempted";
-        let statusLabel = "Unattempted (0)";
-        if (userAns === q.correct) {
-          statusClass = "status-correct";
-          statusLabel = "Correct (+3)";
-        } else if (userAns !== null) {
-          statusClass = "status-wrong";
-          statusLabel = "Incorrect (−1)";
-        }
+      questions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        const userAns = selected ? parseInt(selected.value) : -1;
+        const isCorrect = userAns === item.ans;
+        if (isCorrect) score++;
 
-        const userAnsText = userAns === null ? "Not Answered" : `(${letters[userAns]}) ${q.options[userAns]}`;
-        const correctAnsText = `(${letters[q.correct]}) ${q.options[q.correct]}`;
-
-        const item = document.createElement("div");
-        item.className = "review-item";
-        item.innerHTML = `
-          <div class="review-header">
-            <span class="q-topic-pill">Q${q.id} • ${q.topic}</span>
-            <span class="status-pill ${statusClass}">${statusLabel}</span>
-          </div>
-          <div style="font-weight: 600; margin-bottom: 8px;">${q.q}</div>
-          <div style="font-size: 0.9rem;">
-            <strong>Your Answer:</strong> ${userAnsText} &nbsp;|&nbsp;
-            <strong>Correct Answer:</strong> <span style="color: var(--success); font-weight: 700;">${correctAnsText}</span>
-          </div>
-          <div class="sol-box">
-            <strong>Solution:</strong> ${q.solution}
+        reviewHTML += `
+          <div class="q-card ${isCorrect ? "correct-card" : "wrong-card"}">
+            <div class="q-tag">${item.topic}</div>
+            <div class="q-text">${item.q}</div>
+            <p>
+              Your Answer: <strong>${userAns === -1 ? "Not Attempted" : item.options[userAns]}</strong>
+              &nbsp;|&nbsp;
+              <span class="${isCorrect ? "badge-correct" : "badge-wrong"}">
+                ${isCorrect ? "✔ Correct" : "✖ Incorrect"}
+              </span>
+            </p>
+            <p>Correct Answer: <strong>${item.options[item.ans]}</strong></p>
+            <div class="explanation"><strong>Explanation:</strong> ${item.exp}</div>
           </div>
         `;
-        reviewContainer.appendChild(item);
       });
 
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("timer").style.display = "none";
+      document.getElementById("result-screen").classList.remove("hidden");
+      document.getElementById("score-heading").innerText = `${studentName}, your score: ${score} / ${questions.length}`;
+      document.getElementById("score-details").innerText = `Accuracy: ${Math.round((score / questions.length) * 100)}% • Review your answers and explanations below.`;
+      reviewContainer.innerHTML = reviewHTML;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
-    startForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const cleaned = nameInput.value.trim();
-      if (!cleaned) {
-        nameError.textContent = "Please enter your name to start the exam.";
-        return;
-      }
-      nameError.textContent = "";
-      studentName = cleaned;
-      document.getElementById("candidate-display").textContent = `Student: ${studentName}`;
-      entryScreen.style.display = "none";
-      examScreen.style.display = "block";
-      renderQuestion();
-      startTimer();
-    });
-
-    document.getElementById("prev-btn").addEventListener("click", () => {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-      }
-    });
-
-    document.getElementById("clear-btn").addEventListener("click", () => {
-      answers[currentIndex] = null;
-      renderQuestion();
-      renderPalette();
-    });
-
-    document.getElementById("next-btn").addEventListener("click", () => {
-      if (currentIndex < QUESTIONS.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      } else {
-        renderPalette();
-      }
-    });
-
-    document.getElementById("submit-btn").addEventListener("click", () => {
-      const answeredCount = answers.filter(a => a !== null).length;
-      const ok = confirm(
-        `You have answered ${answeredCount} out of ${QUESTIONS.length} questions. Are you sure you want to submit the test now?`
-      );
-      if (ok) submitTest(false);
-    });
   </script>
 </body>
 </html>
